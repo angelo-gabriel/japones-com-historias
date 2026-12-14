@@ -57,9 +57,9 @@ description: Leia histórias simples em japonês com furigana, tradução e voca
           <span class="tag">{{ story.data.theme }}</span>
           <span class="level">{{ story.data.level }}</span>
         </div>
-        <h3><a href="{{ story.url }}">{{ story.data.title }}</a></h3>
+        <h3><a href="{{ story.url | url }}">{{ story.data.title }}</a></h3>
         <p>{{ story.data.description }}</p>
-        <a class="card-link" href="{{ story.url }}">Ler história <span aria-hidden="true">→</span></a>
+        <a class="card-link" href="{{ story.url | url }}">Ler história <span aria-hidden="true">→</span></a>
       </article>
       {% else %}
       <p class="empty-state">As histórias estarão disponíveis em breve.</p>

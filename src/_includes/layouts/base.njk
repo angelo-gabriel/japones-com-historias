@@ -6,18 +6,18 @@
     <meta name="description" content="{{ description or site.description }}">
     <meta name="theme-color" content="#f8f6f1">
     <title>{{ title or site.title }} | {{ site.title }}</title>
-    <link rel="stylesheet" href="/assets/css/site.css">
-    <script src="/assets/js/story-filters.js" defer></script>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}">
+    <script src="{{ '/assets/js/story-filters.js' | url }}" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="{{ site.title }} - página inicial">
+      <a class="brand" href="{{ '/' | url }}" aria-label="{{ site.title }} - página inicial">
         <span class="brand-mark" aria-hidden="true">あ</span>
         <span>{{ site.title }}</span>
       </a>
       <nav aria-label="Navegação principal">
-        <a href="/">Histórias</a>
+        <a href="{{ '/' | url }}">Histórias</a>
       </nav>
     </header>
     <div class="site-content">
