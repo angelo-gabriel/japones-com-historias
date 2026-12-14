@@ -1,0 +1,13 @@
+{
+  "name": "japones-com-historias",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site estático para aprender japonês com histórias curtas.",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  }
+}

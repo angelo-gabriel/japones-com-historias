@@ -1,0 +1,70 @@
+---
+layout: layouts/base.njk
+title: Histórias curtas em japonês
+description: Leia histórias simples em japonês com furigana, tradução e vocabulário.
+---
+<main id="conteudo">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">Japonês para iniciantes</p>
+    <h1 id="hero-title">Uma história de cada vez<span>.</span></h1>
+    <p class="hero-intro">Leia em japonês, confira a tradução e aprenda palavras novas no seu ritmo.</p>
+    <a class="button button-primary" href="#historias">Explorar histórias <span aria-hidden="true">↓</span></a>
+    <div class="hero-decoration" aria-hidden="true">あ</div>
+  </section>
+
+  <section class="library" id="historias" aria-labelledby="library-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Biblioteca</p>
+        <h2 id="library-title">Histórias para começar</h2>
+      </div>
+      <p class="section-note">Textos curtos, com apoio para estudar.</p>
+    </div>
+
+    <form class="filters" data-story-filters hidden role="search" aria-label="Buscar histórias">
+      <div class="filter-field filter-search">
+        <label for="story-search">Buscar</label>
+        <input id="story-search" name="q" type="search" placeholder="Título ou palavra-chave">
+      </div>
+      <div class="filter-field">
+        <label for="theme-filter">Tema</label>
+        <select id="theme-filter" name="theme">
+          <option value="">Todos os temas</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="level-filter">Nível</label>
+        <select id="level-filter" name="level">
+          <option value="">Todos os níveis</option>
+        </select>
+      </div>
+    </form>
+
+    <p class="results-count" data-results-count aria-live="polite" aria-atomic="true">
+      {{ collections.stories | length }} histórias disponíveis
+    </p>
+
+    <div class="story-grid" data-story-list>
+      {% for story in collections.stories %}
+      <article
+        class="story-card"
+        data-story-card
+        data-theme="{{ story.data.theme | lower }}"
+        data-theme-label="{{ story.data.theme }}"
+        data-level="{{ story.data.level }}"
+      >
+        <div class="story-card-top">
+          <span class="tag">{{ story.data.theme }}</span>
+          <span class="level">{{ story.data.level }}</span>
+        </div>
+        <h3><a href="{{ story.url }}">{{ story.data.title }}</a></h3>
+        <p>{{ story.data.description }}</p>
+        <a class="card-link" href="{{ story.url }}">Ler história <span aria-hidden="true">→</span></a>
+      </article>
+      {% else %}
+      <p class="empty-state">As histórias estarão disponíveis em breve.</p>
+      {% endfor %}
+    </div>
+    <p class="empty-state" data-empty-state hidden>Nenhuma história encontrada. Tente outra busca ou filtro.</p>
+  </section>
+</main>

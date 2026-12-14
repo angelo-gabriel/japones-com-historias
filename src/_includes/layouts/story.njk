@@ -1,0 +1,79 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+<main id="conteudo" class="story-page">
+  <a class="back-link" href="/#historias"><span aria-hidden="true">←</span> Todas as histórias</a>
+
+  <article>
+    <header class="story-header">
+      <div class="story-card-top">
+        <span class="tag">{{ theme }}</span>
+        <span class="level">{{ level }}</span>
+      </div>
+      <h1>{{ title }}</h1>
+      <p>{{ description }}</p>
+    </header>
+
+    <section class="study-section japanese-section" aria-labelledby="japanese-title">
+      <div class="study-heading">
+        <span class="section-number" aria-hidden="true">01</span>
+        <div>
+          <p class="eyebrow">Leia em voz alta</p>
+          <h2 id="japanese-title">A história</h2>
+        </div>
+      </div>
+      <div class="japanese-text" lang="ja">
+        {{ content | safe }}
+      </div>
+      <p class="furigana-note">As leituras acima dos kanji são chamadas de furigana.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="translation-title">
+      <div class="study-heading">
+        <span class="section-number" aria-hidden="true">02</span>
+        <div>
+          <p class="eyebrow">Confira o sentido</p>
+          <h2 id="translation-title">Tradução</h2>
+        </div>
+      </div>
+      <p class="translation-text">{{ translation }}</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="vocabulary-title">
+      <div class="study-heading">
+        <span class="section-number" aria-hidden="true">03</span>
+        <div>
+          <p class="eyebrow">Palavras importantes</p>
+          <h2 id="vocabulary-title">Vocabulário</h2>
+        </div>
+      </div>
+      <dl class="vocabulary-list">
+        {% for item in vocabulary %}
+        <div class="vocabulary-item">
+          <dt><ruby>{{ item.word }}<rt>{{ item.reading }}</rt></ruby></dt>
+          <dd>{{ item.meaning }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <section class="study-section" aria-labelledby="grammar-title">
+      <div class="study-heading">
+        <span class="section-number" aria-hidden="true">04</span>
+        <div>
+          <p class="eyebrow">Observe as frases</p>
+          <h2 id="grammar-title">Pontos de gramática</h2>
+        </div>
+      </div>
+      <div class="grammar-list">
+        {% for item in grammar %}
+        <article class="grammar-item">
+          <h3>{{ item.pattern }}</h3>
+          <p>{{ item.explanation }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </article>
+</main>
+{% endblock %}
